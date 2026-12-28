@@ -1,0 +1,1 @@
+"""WorldCup AI application package."""
