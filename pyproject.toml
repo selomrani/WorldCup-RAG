@@ -4,7 +4,12 @@ version = "0.1.0"
 description = "RAG assistant for FIFA World Cup 2026 regulations"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "langchain-community>=0.4.2",
+    "langchain-huggingface>=1.3.0",
+    "pypdf>=7.4.2",
+    "sentence-transformers>=6.3.0",
+]
 
 [build-system]
 requires = ["hatchling"]
