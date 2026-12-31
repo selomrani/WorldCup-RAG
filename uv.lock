@@ -5335,6 +5335,7 @@ dependencies = [
     { name = "pypdf" },
     { name = "python-dotenv" },
     { name = "sentence-transformers" },
+    { name = "transformers" },
 ]
 
 [package.dev-dependencies]
@@ -5352,6 +5353,7 @@ requires-dist = [
     { name = "pypdf", specifier = ">=7.4.2" },
     { name = "python-dotenv", specifier = ">=1.2.5" },
     { name = "sentence-transformers", specifier = ">=6.3.0" },
+    { name = "transformers", specifier = ">=5.27.1" },
 ]
 
 [package.metadata.requires-dev]

@@ -8,16 +8,20 @@ from src.config.settings import get_settings
 
 
 def create_vector_store(chunks: list[Document], embeddings: Embeddings) -> Chroma:
-    """Create a persistent cosine-similarity collection from document chunks."""
+    """Replace the persistent cosine-similarity collection with these chunks."""
     settings = get_settings()
     settings.chroma_path.mkdir(parents=True, exist_ok=True)
-    return Chroma.from_documents(
-        documents=chunks,
-        embedding=embeddings,
+    store = Chroma(
+        embedding_function=embeddings,
         collection_name=settings.collection_name,
         persist_directory=str(settings.chroma_path),
         collection_metadata={"hnsw:space": "cosine"},
     )
+    old_ids = store.get(include=[]).get("ids", [])
+    if old_ids:
+        store.delete(ids=old_ids)
+    store.add_documents(chunks)
+    return store
 
 
 def load_vector_store(embeddings: Embeddings) -> Chroma:
