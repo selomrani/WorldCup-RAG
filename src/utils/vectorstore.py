@@ -1,16 +1,13 @@
-from langchain_chroma import Chroma
+"""Compatibility names for vector store helpers used in the notebook."""
+
+from src.retrieval.vector_store import create_vector_store, load_vector_store
 
 
-def create_vectorstore(chunks,embeddings):
-    return Chroma.from_documents(
-        documents=chunks,
-        embedding=embeddings,
-        collection_name="worldcup",
-        persist_directory="./chroma_db",
-        collection_metadata={"hnsw:space":"cosine"}
-    )
-    
-    
+def create_vectorstore(chunks, embeddings):
+    """Backward-compatible alias for create_vector_store."""
+    return create_vector_store(chunks, embeddings)
+
+
 def load_vectorstore(embeddings):
-    return Chroma(collection_name="worldcup",persist_directory="./chroma.db",
-                  embedding_function=embeddings)
+    """Backward-compatible alias for load_vector_store."""
+    return load_vector_store(embeddings)

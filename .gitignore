@@ -6,3 +6,6 @@ __pycache__/
 .ruff_cache/
 storage/chroma_db/
 .env
+# Source documents are kept locally and must not be committed.
+/data/raw/*
+!/data/raw/.gitkeep
